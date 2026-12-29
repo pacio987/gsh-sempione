@@ -423,7 +423,7 @@ h1:focus { outline: none; }
       fedDa(campo(o, ['federazione'])).forEach(function (f) { aggiungi(a.feds, f); });
       var cl = campo(o, ['classe']);
       if (cl && !a.classi.length) a.classi = cl.split(/[,;\/\s]+/).filter(Boolean).map(function (c) { return c.toUpperCase(); });
-      a.risultati.push({ data: dat, fine: (fine && fine > dat) ? fine : null, evento: campo(o, ['evento']), gara: gara, prest: pr, note: normNote(campo(o, ['note'])) });
+      a.risultati.push({ fed: fedDa(campo(o, ['federazione']))[0] || '', data: dat, fine: (fine && fine > dat) ? fine : null, evento: campo(o, ['evento']), gara: gara, prest: pr, note: normNote(campo(o, ['note'])) });
     });
     elenco.forEach(function (a) {
       a.feds.sort(function (x, y) { return (x === 'fispes' ? 0 : 1) - (y === 'fispes' ? 0 : 1); });
@@ -560,7 +560,11 @@ h1:focus { outline: none; }
 
   function trova(id) { return ATLETI.filter(function (x) { return x.id === id; })[0]; }
   function atletiDi(fed) { return ATLETI.filter(function (a) { return a.feds.indexOf(fed) >= 0; }); }
-  function numRisultati(lista) { return lista.reduce(function (n, a) { return n + a.risultati.length; }, 0); }
+  function numRisultati(lista, fed) {
+    return lista.reduce(function (n, a) {
+      return n + a.risultati.filter(function (r) { return !fed || !r.fed || r.fed === fed; }).length;
+    }, 0);
+  }
   function evidenza(fed, n) {
     var out = [];
     ATLETI.forEach(function (a) {
@@ -589,7 +593,7 @@ h1:focus { outline: none; }
     return '<a class="fed-card" data-fed="' + k + '" href="#' + k + '" data-go="' + k + '">' +
       '<span class="top-row"><span class="abbr">' + esc(f.sigla) + '</span>' + logoFed(f) + '</span>' +
       '<span class="full">' + esc(f.nome) + '</span>' +
-      '<span class="stats"><span>' + esc(plural(at.length, 'atleta', 'atleti')) + '</span><span>' + esc(plural(numRisultati(at), 'risultato', 'risultati')) + '</span></span>' +
+      '<span class="stats"><span>' + esc(plural(at.length, 'atleta', 'atleti')) + '</span><span>' + esc(plural(numRisultati(at, k), 'risultato', 'risultati')) + '</span></span>' +
       '<span class="cta">Vedi gli atleti <span aria-hidden="true">→</span></span></a>';
   }
   function cardAtleta(a, fed) {
@@ -661,7 +665,7 @@ h1:focus { outline: none; }
       '<nav class="crumbs" aria-label="Percorso"><a href="#" data-go="">Home</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(f.sigla) + '</span></nav>' +
       '<section class="fed-head"><p class="eyebrow">Federazione</p><h1 tabindex="-1">' + esc(f.sigla) + '</h1>' +
       '<p class="lead">' + esc(f.nome) + '. ' + esc(f.descr) + '</p>' +
-      '<p class="stats">' + esc(plural(at.length, 'atleta', 'atleti')) + ' · ' + esc(plural(numRisultati(at), 'risultato', 'risultati')) + '</p>' +
+      '<p class="stats">' + esc(plural(at.length, 'atleta', 'atleti')) + ' · ' + esc(plural(numRisultati(at, k), 'risultato', 'risultati')) + '</p>' +
       logoFed(f) + '</section></div>' +
       '<div class="wrap stack" data-fed="' + k + '">' +
       '<section aria-labelledby="h-at"><div class="sec-h"><h2 id="h-at">Atleti</h2><span class="meta">In ordine alfabetico</span></div><div class="ath-grid">' +
