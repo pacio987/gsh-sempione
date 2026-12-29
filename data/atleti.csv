@@ -1,25 +1,25 @@
 Cognome,Nome,Federazione/i,Classi,Anno di nascita,Foto (nome file),Stato,Stagione confermata
-Bagaini,Riccardo,FISPES,T47,,,Attivo,2026
+Bagaini,Riccardo,FISPES,T47,2000,,Attivo,2026
 Beltrami,Matteo,FISDIR,,,,Attivo,2026
 Bionda,Samuel,FISDIR,,,,Attivo,2026
-Cavallero,Edoardo,FISPES,T37,,,Attivo,2026
-Cicchetti,Marco,FISPES,T44,,,Attivo,2026
+Cavallero,Edoardo,FISPES,T37,2005,,Attivo,2026
+Cicchetti,Marco,FISPES,T44,1999,,Attivo,2026
 Corsini,Andrea,FISDIR,,,,Attivo,2026
 Diabang,Omar,FISPES,F57,,,Attivo,2026
 Dughera,Micol,FISDIR,,,,Attivo,2026
 Fornara,Alessandro,FISPES,T37,,,Attivo,2026
 Forte,Tommaso Filippo,FISDIR,,,,Attivo,2026
-Friscia,Alessia,FISPES,T47,,,Attivo,2026
+Friscia,Alessia,FISPES,T47,2005,,Attivo,2026
 Gaspari,Claudio,FISDIR,,,,Attivo,2026
 Giorio,Maria,FISPES,F40,,,Attivo,2026
-Gori,Stefano,FISPES,"T11, F11",,,Attivo,2026
-Gullì,Giuliana,FISPES,"T44, F44",,,Attivo,2026
-Kuutio,Martin,FISPES,"T37, F37",,,Attivo,2026
+Gori,Stefano,FISPES,"F11, T11",1960,,Attivo,2026
+Gullì,Giuliana,FISPES,"F44, T44",,,Attivo,2026
+Kuutio,Martin,FISPES,"F37, T37",,,Attivo,2026
 Manigrasso,Simone,FISPES,T64,,,Attivo,2026
-Milano,Arianna,FISPES,"T11, F11",,,Attivo,2026
+Milano,Arianna,FISPES,"F11, T11",,,Attivo,2026
 Morana,Davide Bartolo,FISPES,T62,,,Attivo,2026
-Morandi,Stefano,FISPES + FISDIR,"T20, F20",,,Attivo,2026
-Morato,Laura,FISPES,T54,,,Attivo,2026
+Morandi,Stefano,FISDIR + FISPES,F20,,,Attivo,2026
+Morato,Laura,FISPES,T54,1995,,Attivo,2026
 Muratorio,Emanuele,FISPES,T38,,,Attivo,2026
 Pellanda,Andrea,FISDIR,,,,Attivo,2026
 Perez,Mario,FISPES,F52,,,Attivo,2026
@@ -27,4 +27,4 @@ Preioni,Doriano,FISDIR,,,,Attivo,2026
 Punchia,Elisa,FISDIR,,,,Attivo,2026
 Ruta,Emanuele,FISPES,F32,,,Attivo,2026
 Terraneo,Andrea,FISPES,T35,,,Attivo,2026
-Zani,Nicholas,FISPES,T33,,,Attivo,2026
+Zani,Nicholas,FISPES,T33,1999,,Attivo,2026
