@@ -113,15 +113,15 @@ h1:focus { outline: none; }
 
 .feds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
 .fed-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; min-width: 0; background: var(--fed); color: var(--on-fed); border-radius: 4px; text-decoration: none; }
-.fed-card .top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-.fed-card .abbr { font: 900 clamp(3.25rem, 11vw, 5.5rem)/0.9 var(--display); letter-spacing: 0.01em; }
+.fed-card .top-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1rem; min-width: 0; }
+.fed-card .abbr { font: 900 clamp(3rem, 9vw, 4.5rem)/0.9 var(--display); letter-spacing: 0.01em; }
 .fed-card .full { font-size: 0.9375rem; max-width: 34ch; }
 .fed-card .stats { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1rem; font: 500 0.875rem/1.3 var(--mono); }
 .fed-card .cta { margin-top: auto; padding-top: 1.25rem; font: 600 0.8125rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .fed-card .cta span { display: inline-block; transition: transform 0.15s ease; }
 .fed-card:hover .cta span { transform: translateX(4px); }
-.fed-logo { flex: none; padding: 0.4rem 0.55rem; background: #FFFFFF; border-radius: 4px; }
-.fed-logo img { display: block; height: 3rem; width: auto; max-width: 9rem; }
+.fed-logo { flex: 0 1 auto; max-width: 100%; padding: 0.4rem 0.55rem; background: #FFFFFF; border-radius: 4px; }
+.fed-logo img { display: block; height: 2.75rem; width: auto; max-width: 100%; }
 
 /* Pagina federazione */
 .fed-head { padding-block: 2.25rem 0.5rem; }
