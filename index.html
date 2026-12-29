@@ -191,6 +191,7 @@ h1:focus { outline: none; }
 .ev-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 1rem; padding: 0.65rem 0.9rem; background: var(--bg); }
 .ev-date { min-width: 7.5rem; font: 500 0.8125rem/1.4 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .ev-name { font-weight: 600; min-width: 0; }
+.ev-place { color: var(--muted); font-size: 0.875rem; }
 .g-row { display: grid; grid-template-columns: 9.5rem 8rem minmax(0, 1fr); gap: 0.25rem 1rem; align-items: baseline; padding: 0.5rem 0.9rem; border-top: 1px solid var(--line); }
 .ev-h + ul .g-row:first-child { border-top: 0; }
 .g-name { font-weight: 500; }
@@ -425,7 +426,7 @@ h1:focus { outline: none; }
       fedDa(campo(o, ['federazione'])).forEach(function (f) { aggiungi(a.feds, f); });
       var cl = campo(o, ['classe']);
       if (cl && !a.classi.length) a.classi = cl.split(/[,;\/\s]+/).filter(Boolean).map(function (c) { return c.toUpperCase(); });
-      a.risultati.push({ fed: fedDa(campo(o, ['federazione']))[0] || '', data: dat, fine: (fine && fine > dat) ? fine : null, evento: campo(o, ['evento']), gara: gara, prest: pr, note: normNote(campo(o, ['note'])) });
+      a.risultati.push({ fed: fedDa(campo(o, ['federazione']))[0] || '', data: dat, fine: (fine && fine > dat) ? fine : null, evento: campo(o, ['evento']), luogo: campo(o, ['luogo']), gara: gara, prest: pr, note: normNote(campo(o, ['note'])) });
     });
     elenco.forEach(function (a) {
       a.feds.sort(function (x, y) { return (x === 'fispes' ? 0 : 1) - (y === 'fispes' ? 0 : 1); });
@@ -617,7 +618,7 @@ h1:focus { outline: none; }
       '<span class="res-ev"><a class="who" href="#' + esc(a.id) + '" data-go="' + esc(a.id) + '">' + esc(nomeCompleto(a)) +
       '<i>' + esc(FEDERAZIONI[a.feds[0]].sigla) + '</i></a>' + esc(r.gara) + '</span>' +
       markHtml(r, false) +
-      '<span class="res-meet"><span>' + esc(r.evento) + '</span><span class="g-tags">' + tags(r.note) + '</span></span></li>';
+      '<span class="res-meet"><span>' + esc(r.evento) + (r.luogo ? ' \u00b7 ' + esc(r.luogo) : '') + '</span><span class="g-tags">' + tags(r.note) + '</span></span></li>';
   }
   function elencoPiatto(items) {
     if (!items.length) return '<div class="res-wrap"><p class="vuoto">Nessun risultato inserito.</p></div>';
@@ -628,13 +629,13 @@ h1:focus { outline: none; }
   function blocchi(rs) {
     var ordine = [], mappa = {};
     rs.forEach(function (r) {
-      var k = r.data + '|' + (r.fine || '') + '|' + r.evento;
-      if (!mappa[k]) { mappa[k] = { data: r.data, fine: r.fine, evento: r.evento, righe: [] }; ordine.push(k); }
+      var k = r.data + '|' + (r.fine || '') + '|' + r.evento + '|' + (r.luogo || '');
+      if (!mappa[k]) { mappa[k] = { data: r.data, fine: r.fine, evento: r.evento, luogo: r.luogo, righe: [] }; ordine.push(k); }
       mappa[k].righe.push(r);
     });
     return '<div class="res-wrap">' + ordine.map(function (k) {
       var e = mappa[k];
-      return '<div class="ev-block"><div class="ev-h"><span class="ev-date">' + esc(dataIt(e.data, e.fine)) + '</span><span class="ev-name">' + esc(e.evento) + '</span></div><ul>' +
+      return '<div class="ev-block"><div class="ev-h"><span class="ev-date">' + esc(dataIt(e.data, e.fine)) + '</span><span class="ev-name">' + esc(e.evento) + '</span>' + (e.luogo ? '<span class="ev-place">' + esc(e.luogo) + '</span>' : '') + '</div><ul>' +
         e.righe.map(function (r) {
           return '<li class="g-row"><span class="g-name">' + esc(r.gara) + '</span>' + markHtml(r, true) + '<span class="g-tags">' + tags(r.note) + '</span></li>';
         }).join('') + '</ul></div>';

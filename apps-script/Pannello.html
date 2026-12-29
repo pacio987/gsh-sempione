@@ -38,6 +38,26 @@
   #msg ul { margin: 6px 0 0 18px; padding: 0; }
   .nota { color: #4a5568; font-size: 12px; margin: 4px 0 0; }
   section[hidden] { display: none; }
+  @media (max-width: 720px) {
+    body { padding: 10px 10px 140px; }
+    .tabs { overflow-x: auto; white-space: nowrap; }
+    .campi > div { min-width: 0; flex: 1 1 140px; }
+    #evento, #luogo { width: 100%; }
+    input, select { height: 44px; font-size: 16px; }
+    #s-ris table, #s-ris tbody { display: block; }
+    #s-ris thead { display: none; }
+    #righe tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 1px solid #cfd6ea; border-radius: 10px; padding: 10px; margin: 0 0 12px; background: #fafbff; }
+    #righe td { display: block; padding: 0; min-width: 0; }
+    #righe td::before { content: attr(data-l); display: block; font-size: 12px; color: #4a5568; margin-bottom: 2px; }
+    #righe td:nth-child(1), #righe td:nth-child(4), #righe td:nth-child(5), #righe td:nth-child(6), #righe td:nth-child(7) { grid-column: 1 / 3; }
+    #righe td:nth-child(7)::before { content: none; }
+    .a-sel, .f-sel, .g-in, .t-sel { width: 100%; }
+    .p-min, .p-sec, .p-cent { width: 72px; } .p-m { width: 120px; } .p-e { width: 110px; }
+    .n-in { width: calc(100% - 52px); } .n-add { width: 48px; }
+    button.pic { height: 40px; min-width: 48px; }
+    .barra { flex-wrap: wrap; } .barra button { flex: 1; height: 48px; font-size: 16px; }
+    #stato { width: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -51,6 +71,7 @@
   <h2>La manifestazione</h2>
   <div class="campi">
     <div><label for="evento">Evento (scegli dall'elenco o scrivi il nome)</label><input id="evento" list="l-eventi" autocomplete="off"></div>
+    <div><label for="luogo">Luogo (città)</label><input id="luogo" autocomplete="off" style="width:160px"></div>
     <div><label for="data">Data</label><input id="data" type="date"></div>
     <div><label for="datafine">Data fine (solo se dura più giorni)</label><input id="datafine" type="date"></div>
   </div>
@@ -102,7 +123,8 @@
 </div>
 
 <script>
-  var D = null;
+  var MODO = '<?= modo ?>';
+  var D = null, LUOGHI = {};
   var $ = function (id) { return document.getElementById(id); };
 
   function el(tag, attrs, children) {
@@ -117,7 +139,7 @@
     $('stato').textContent = 'Carico gli elenchi dal Foglio…';
     google.script.run.withSuccessHandler(function (d) {
       D = d;
-      d.eventi.forEach(function (e) { $('l-eventi').appendChild(opt(e)); });
+      d.eventi.forEach(function (e) { LUOGHI[e.nome.toLowerCase()] = e.luogo; $('l-eventi').appendChild(opt(e.nome)); });
       d.gare.forEach(function (g) { $('l-gare').appendChild(opt(g)); });
       $('stato').textContent = '';
       riga();
@@ -168,7 +190,9 @@
     bx.addEventListener('click', function () { tr.parentNode.removeChild(tr); if (!$('righe').children.length) riga(); });
     bd.addEventListener('click', function () { riga({ a: sa.value, f: sf.value, g: gi.value, t: st.value }, tr); });
 
-    [sa, sf, gi, st, pw, ni, na].forEach(function (c) { tr.appendChild(el('td', {}, [c])); });
+    var etichette = ['Atleta', 'Federazione', 'Gara', 'Tipo', 'Prestazione', 'Note (facoltative)'];
+    [sa, sf, gi, st, pw].forEach(function (c, i) { tr.appendChild(el('td', { 'data-l': etichette[i] }, [c])); });
+    tr.appendChild(el('td', { 'data-l': etichette[5] }, [ni, na]));
     tr.appendChild(el('td', { 'class': 'az' }, [bd, document.createTextNode(' '), bx]));
     var ref = arguments[1];
     if (ref && ref.nextSibling) $('righe').insertBefore(tr, ref.nextSibling); else $('righe').appendChild(tr);
@@ -202,7 +226,7 @@
   function salva() {
     var righe = [], rows = $('righe').children;
     for (var i = 0; i < rows.length; i++) { var g = rows[i]._get(); if (!g.vuota) righe.push(g); }
-    var p = { evento: $('evento').value, data: $('data').value, dataFine: $('datafine').value, righe: righe };
+    var p = { evento: $('evento').value, luogo: $('luogo').value, data: $('data').value, dataFine: $('datafine').value, righe: righe };
     $('salva').disabled = true; $('stato').textContent = 'Salvo nel Foglio…';
     google.script.run.withSuccessHandler(function (r) {
       $('salva').disabled = false; $('stato').textContent = '';
@@ -301,9 +325,14 @@
   $('b-atl').addEventListener('click', function () { scheda('atl'); });
   $('b-sta').addEventListener('click', function () { scheda('sta'); });
   $('salva-sta').addEventListener('click', salvaStagione);
+  $('evento').addEventListener('change', function () {
+    var l = LUOGHI[$('evento').value.trim().toLowerCase()];
+    if (l && !$('luogo').value.trim()) $('luogo').value = l;
+  });
   $('piu').addEventListener('click', function () { riga(); });
   $('salva').addEventListener('click', salva);
   $('salva-atl').addEventListener('click', salvaAtleta);
+  if (MODO === 'web') $('chiudi').style.display = 'none';
   $('chiudi').addEventListener('click', function () { google.script.host.close(); });
   carica();
 </script>

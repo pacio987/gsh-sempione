@@ -3,9 +3,10 @@
  * Va incollato nel Foglio (Estensioni > Apps Script) insieme al file Pannello.html.
  * Scrive nei tab "Risultati" e "Atleti" nel formato che il sito si aspetta.
  */
+var ID_FOGLIO = '1H2fopODH5SVjQ_ZWYcntCKm4uLsthJFCv6BrLMTn7h0';
 var TAB_RIS = 'Risultati';
 var TAB_ATL = 'Atleti';
-var INTESTAZIONI_RIS = ['federazione', 'cognome', 'nome', 'data', 'data fine', 'evento', 'gara', 'prestazione', 'note'];
+var INTESTAZIONI_RIS = ['federazione', 'cognome', 'nome', 'data', 'data fine', 'evento', 'gara', 'prestazione', 'note', 'luogo'];
 var INTESTAZIONI_ATL = ['cognome', 'nome', 'federazione', 'classi', 'anno di nascita', 'foto', 'stato', 'stagione'];
 var FEDERAZIONI = ['FISPES', 'FISDIR'];
 var ESITI = ['DNF', 'DQ', 'NM', 'DNS', 'NH'];
@@ -23,14 +24,31 @@ function onOpen() {
 }
 
 function apriPannello() {
-  var html = HtmlService.createHtmlOutputFromFile('Pannello').setWidth(1000).setHeight(660);
+  var t = HtmlService.createTemplateFromFile('Pannello');
+  t.modo = 'dialog';
+  var html = t.evaluate().setWidth(1000).setHeight(660);
   SpreadsheetApp.getUi().showModalDialog(html, 'Sito risultati GSH Sempione \'82');
+}
+
+/** Pagina web (pubblicata come app web): stessa interfaccia del pannello, adatta anche al telefono. */
+function doGet() {
+  var t = HtmlService.createTemplateFromFile('Pannello');
+  t.modo = 'web';
+  return t.evaluate()
+    .setTitle('Sito risultati GSH Sempione \'82')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function foglio_() {
+  var ss = null;
+  try { ss = SpreadsheetApp.getActive(); } catch (e) {}
+  return ss || SpreadsheetApp.openById(ID_FOGLIO);
 }
 
 /* ---------- Lettura dei dati per il pannello ---------- */
 
 function datiPannello() {
-  var ss = SpreadsheetApp.getActive();
+  var ss = foglio_();
   var tz = ss.getSpreadsheetTimeZone();
   var shA = ss.getSheetByName(TAB_ATL), shR = ss.getSheetByName(TAB_RIS);
   if (!shA || !shR) throw new Error('Mancano i tab "Risultati" o "Atleti": non rinominarli.');
@@ -52,7 +70,7 @@ function datiPannello() {
   var gare = GARE_BASE.slice(), eventi = [];
   var nR = ultimaRiga_(shR, 2);
   if (nR >= 2) {
-    var righe = shR.getRange(2, 1, nR - 1, 9).getValues();
+    var righe = shR.getRange(2, 1, nR - 1, 10).getValues();
     var viste = {};
     righe.forEach(function (r) {
       var g = pulisci_(r[6]);
@@ -60,7 +78,7 @@ function datiPannello() {
     });
     for (var i = righe.length - 1; i >= 0 && eventi.length < 30; i--) {
       var ev = pulisci_(righe[i][5]);
-      if (ev && !viste[ev.toLowerCase()]) { viste[ev.toLowerCase()] = 1; eventi.push(ev); }
+      if (ev && !viste[ev.toLowerCase()]) { viste[ev.toLowerCase()] = 1; eventi.push({ nome: ev, luogo: pulisci_(righe[i][9]) }); }
     }
   }
   return { atleti: atleti, gare: gare, eventi: eventi, note: NOTE_BASE, esiti: ESITI, fed: FEDERAZIONI };
@@ -75,7 +93,7 @@ function aggiungiRisultati(p) {
 }
 
 function aggiungiRisultati_(p) {
-  var ss = SpreadsheetApp.getActive();
+  var ss = foglio_();
   var tz = ss.getSpreadsheetTimeZone();
   var sh = ss.getSheetByName(TAB_RIS);
   if (!sh) return { ok: false, errori: ['Manca il tab "Risultati".'] };
@@ -83,7 +101,7 @@ function aggiungiRisultati_(p) {
   if (err) return { ok: false, errori: [err] };
 
   var errori = [];
-  var evento = pulisci_(p.evento);
+  var evento = pulisci_(p.evento), luogo = maiuscole_(pulisci_(p.luogo));
   if (!evento) errori.push('Scrivi il nome dell\'evento.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.data || '')) errori.push('Scegli la data.');
   if (p.dataFine && !/^\d{4}-\d{2}-\d{2}$/.test(p.dataFine)) errori.push('La data fine non è valida.');
@@ -124,14 +142,14 @@ function aggiungiRisultati_(p) {
     var k = chiave_(r.cognome, r.nome, p.data, evento, r.gara);
     if (esistenti[k]) { doppioni.push(r.cognome + ' ' + r.nome + ', ' + r.gara); return; }
     esistenti[k] = 1;
-    scrivere.push([r.fed, r.cognome, r.nome, dInizio, dFine, evento, r.gara, r.prest, r.note]);
+    scrivere.push([r.fed, r.cognome, r.nome, dInizio, dFine, evento, r.gara, r.prest, r.note, luogo]);
   });
   if (scrivere.length) {
     var inizio = ultima + 1, fine = inizio + scrivere.length - 1;
     if (fine > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), fine - sh.getMaxRows());
     sh.getRange(inizio, 4, scrivere.length, 2).setNumberFormat('dd/mm/yyyy');
-    sh.getRange(inizio, 8, scrivere.length, 2).setNumberFormat('@');
-    sh.getRange(inizio, 1, scrivere.length, 9).setValues(scrivere);
+    sh.getRange(inizio, 8, scrivere.length, 3).setNumberFormat('@');
+    sh.getRange(inizio, 1, scrivere.length, 10).setValues(scrivere);
   }
   return { ok: true, scritte: scrivere.length, doppioni: doppioni };
 }
@@ -172,7 +190,7 @@ function aggiungiAtleta(p) {
 }
 
 function aggiungiAtleta_(p) {
-  var ss = SpreadsheetApp.getActive();
+  var ss = foglio_();
   var sh = ss.getSheetByName(TAB_ATL);
   if (!sh) return { ok: false, errori: ['Manca il tab "Atleti".'] };
   var err = controllaIntestazioni_(sh, INTESTAZIONI_ATL, 'Atleti');
@@ -216,7 +234,7 @@ function aggiornaStagione(p) {
 }
 
 function aggiornaStagione_(p) {
-  var ss = SpreadsheetApp.getActive();
+  var ss = foglio_();
   var sh = ss.getSheetByName(TAB_ATL);
   if (!sh) return { ok: false, errori: ['Manca il tab "Atleti".'] };
   var err = controllaIntestazioni_(sh, INTESTAZIONI_ATL, 'Atleti');
