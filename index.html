@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Risultati GSH Sempione '82</title>
+<link rel="icon" href="assets/logo-sempione.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: colonna larga 74rem. Home con corsie di pista dietro il titolo, due blocchi federazione affiancati e un elenco di record e titoli.
+   Pagina federazione con griglia atleti. Scheda atleta con foto a sinistra, migliori prestazioni e risultati divisi per anno e per manifestazione. */
+:root {
+  --bg: #F3F6FC;
+  --surface: #FFFFFF;
+  --ink: #0B1633;
+  --muted: #55627F;
+  --line: #D6DEF0;
+  --lane: #E3E9F6;
+  --fispes: #1745C9;
+  --fispes-text: #1745C9;
+  --fisdir: #0C2380;
+  --fisdir-text: #0C2380;
+  --on-fed: #FFFFFF;
+  --good: #0E7A4B;
+  --good-bg: #DDF3E8;
+  --focus: #1745C9;
+  --fed: var(--fispes);
+  --fed-text: var(--fispes-text);
+  --display: 'Big Shoulders Display', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #080F24;
+    --surface: #0F1A38;
+    --ink: #E8EEFC;
+    --muted: #96A5C6;
+    --line: #1E2D55;
+    --lane: #12204A;
+    --fispes: #2F57DB;
+    --fispes-text: #8FAEFF;
+    --fisdir: #1E3CA8;
+    --fisdir-text: #A3BAFF;
+    --good: #5FD39B;
+    --good-bg: #12392A;
+    --focus: #8FAEFF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #080F24;
+  --surface: #0F1A38;
+  --ink: #E8EEFC;
+  --muted: #96A5C6;
+  --line: #1E2D55;
+  --lane: #12204A;
+  --fispes: #2F57DB;
+  --fispes-text: #8FAEFF;
+  --fisdir: #1E3CA8;
+  --fisdir-text: #A3BAFF;
+  --good: #5FD39B;
+  --good-bg: #12392A;
+  --focus: #8FAEFF;
+  color-scheme: dark;
+}
+[data-fed="fispes"] { --fed: var(--fispes); --fed-text: var(--fispes-text); }
+[data-fed="fisdir"] { --fed: var(--fisdir); --fed-text: var(--fisdir-text); }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2, h3, h4, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+h1:focus { outline: none; }
+
+.wrap { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+
+/* Avviso bozza (si accende con BOZZA = true) */
+.bozza { background: var(--ink); color: var(--bg); font: 500 0.8125rem/1.4 var(--mono); }
+.bozza .wrap { padding-block: 0.5rem; }
+
+/* Intestazione */
+.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 0.9rem; }
+.brand { display: flex; align-items: center; gap: 0.75rem; font: 900 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; text-decoration: none; color: var(--fispes-text); }
+.brand small { display: block; margin-top: 0.3rem; font: 500 0.6875rem/1.2 var(--mono); letter-spacing: 0.12em; color: var(--muted); }
+.brand-logo img { display: block; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: #FFFFFF; object-fit: cover; }
+.hero-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; }
+.hero-txt { flex: 1 1 24rem; min-width: 0; }
+.hero-logo { display: block; flex: none; width: clamp(6.5rem, 18vw, 11rem); height: auto; aspect-ratio: 1; border-radius: 50%; background: #FFFFFF; }
+.nav { display: flex; gap: 1.5rem; }
+.nav a { font: 600 0.8125rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; padding: 0.55rem 0; border-bottom: 3px solid transparent; }
+.nav a:hover { border-bottom-color: var(--line); }
+.nav a[aria-current="page"] { border-bottom-color: var(--ink); }
+.nav a[data-fed][aria-current="page"] { border-bottom-color: var(--fed); }
+
+/* Home */
+.hero { padding-block: clamp(2rem, 6vw, 4rem) 2rem; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2.75rem, var(--lane) 2.75rem, var(--lane) calc(2.75rem + 2px)); }
+.eyebrow { font: 500 0.75rem/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.hero h1 { margin-top: 0.75rem; font: 900 clamp(2.75rem, 9vw, 6rem)/0.92 var(--display); text-transform: uppercase; max-width: 14ch; text-wrap: balance; }
+.lead { margin-top: 1rem; max-width: 44ch; font-size: 1.125rem; color: var(--muted); }
+.hero .stats { margin-top: 1rem; font: 500 0.875rem/1.3 var(--mono); color: var(--muted); }
+
+.stack { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 1.5rem 3.5rem; }
+.sec-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 1rem; }
+.sec-h h2 { font: 800 1.75rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+.sec-h .meta { font: 500 0.8125rem/1.3 var(--mono); color: var(--muted); }
+
+.feds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.fed-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; min-width: 0; background: var(--fed); color: var(--on-fed); border-radius: 4px; text-decoration: none; }
+.fed-card .top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.fed-card .abbr { font: 900 clamp(3.25rem, 11vw, 5.5rem)/0.9 var(--display); letter-spacing: 0.01em; }
+.fed-card .full { font-size: 0.9375rem; max-width: 34ch; }
+.fed-card .stats { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1rem; font: 500 0.875rem/1.3 var(--mono); }
+.fed-card .cta { margin-top: auto; padding-top: 1.25rem; font: 600 0.8125rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.fed-card .cta span { display: inline-block; transition: transform 0.15s ease; }
+.fed-card:hover .cta span { transform: translateX(4px); }
+.fed-logo { flex: none; padding: 0.4rem 0.55rem; background: #FFFFFF; border-radius: 4px; }
+.fed-logo img { display: block; height: 3rem; width: auto; max-width: 9rem; }
+
+/* Pagina federazione */
+.fed-head { padding-block: 2.25rem 0.5rem; }
+.fed-head h1 { margin-top: 0.5rem; font: 900 clamp(3.5rem, 12vw, 7rem)/0.9 var(--display); letter-spacing: 0.01em; color: var(--fed-text); }
+.fed-head .lead { margin-top: 0.75rem; }
+.fed-head .stats { margin-top: 0.75rem; font: 500 0.875rem/1.3 var(--mono); color: var(--muted); }
+.fed-head .fed-logo { display: inline-block; margin-top: 1rem; border: 1px solid var(--line); }
+.fed-head .fed-logo img { height: 4.5rem; max-width: 14rem; }
+
+/* Schede atleta in griglia */
+.ath-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr)); gap: 1rem; }
+.ath { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; text-decoration: none; }
+.ath:hover { border-color: var(--fed); }
+.ath-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem 0.9rem 1rem; }
+.nm { font-family: var(--display); text-transform: uppercase; line-height: 1; }
+.nm small { display: block; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); }
+.nm b { display: block; margin-top: 0.15rem; font-size: 1.6rem; font-weight: 900; overflow-wrap: anywhere; }
+.spec { font-size: 0.8125rem; color: var(--muted); }
+.cls { display: inline-block; padding: 0.05rem 0.35rem; border: 1px solid var(--fed-text); border-radius: 2px; font: 500 0.75rem/1.4 var(--mono); color: var(--fed-text); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+/* Foto */
+.ph { aspect-ratio: 4 / 5; max-width: 100%; background: var(--line); position: relative; overflow: hidden; }
+.ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.ph.empty { display: grid; place-items: center; background: var(--line); background: color-mix(in srgb, var(--fed) 14%, var(--surface)); }
+.ph .ini { font: 900 clamp(3rem, 9vw, 4.5rem)/1 var(--display); letter-spacing: 0.02em; color: var(--fed-text); opacity: 0.85; }
+.ph-note { position: absolute; left: 0; right: 0; bottom: 0.6rem; text-align: center; font: 500 0.6875rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Scheda atleta */
+.crumbs { display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; padding-block: 1.25rem 0; font: 500 0.8125rem/1.3 var(--mono); color: var(--muted); }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current] { color: var(--ink); }
+.a-head { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem 2.25rem; align-items: start; padding-top: 1.25rem; }
+.a-photo { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.a-eyebrow { font: 600 0.75rem/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fed-text); }
+.a-info h1 { margin-top: 0.6rem; font: 900 clamp(2.75rem, 8vw, 5rem)/0.92 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.a-info h1 span { display: block; margin-bottom: 0.3rem; font-size: 0.42em; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.45rem 1.5rem; margin-top: 1.5rem; max-width: 40rem; }
+.facts dt { font: 500 0.75rem/1.7 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { font-size: 0.9375rem; }
+
+.bests { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: 0.25rem 1.5rem; }
+.best { padding: 0.65rem 0 1rem; border-top: 2px solid var(--fed); min-width: 0; }
+.best .b-ev { font-weight: 600; font-size: 0.9375rem; }
+.best .b-mark { margin-top: 0.2rem; font: 600 1.75rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.best .b-meet { font-size: 0.8125rem; color: var(--muted); }
+
+/* Etichette delle note */
+.g-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; min-width: 0; }
+.tag { display: inline-block; padding: 0.05rem 0.4rem; border: 1px solid var(--line); border-radius: 2px; font: 600 0.6875rem/1.5 var(--mono); letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink); }
+.tag.rec { background: var(--fed); border-color: var(--fed); color: var(--on-fed); }
+.tag.tit { border-color: var(--fed-text); color: var(--fed-text); }
+.tag.pb { background: var(--good-bg); border-color: var(--good-bg); color: var(--good); }
+.tag.med::before { content: ''; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.35rem; border-radius: 50%; background: var(--medal, var(--muted)); vertical-align: -0.02em; }
+.tag.oro { --medal: #C99A0B; }
+.tag.argento { --medal: #9AA5B5; }
+.tag.bronzo { --medal: #B3702F; }
+.sb { justify-self: start; padding: 0 0.3rem; border-radius: 2px; background: var(--good-bg); color: var(--good); font: 600 0.625rem/1.5 var(--mono); letter-spacing: 0.06em; }
+
+/* Risultati per manifestazione (scheda atleta) */
+.yr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin: 1.75rem 0 0.6rem; font: 800 1.35rem/1 var(--display); letter-spacing: 0.02em; }
+.yr:first-of-type { margin-top: 0; }
+.yr span { font: 500 0.8125rem/1.3 var(--mono); color: var(--muted); }
+.res-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.ev-block + .ev-block { border-top: 1px solid var(--line); }
+.ev-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 1rem; padding: 0.65rem 0.9rem; background: var(--bg); }
+.ev-date { min-width: 7.5rem; font: 500 0.8125rem/1.4 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.ev-name { font-weight: 600; min-width: 0; }
+.g-row { display: grid; grid-template-columns: 9.5rem 8rem minmax(0, 1fr); gap: 0.25rem 1rem; align-items: baseline; padding: 0.5rem 0.9rem; border-top: 1px solid var(--line); }
+.ev-h + ul .g-row:first-child { border-top: 0; }
+.g-name { font-weight: 500; }
+.res-mark { display: grid; grid-template-columns: minmax(0, 1fr) 2.1rem; align-items: baseline; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.res-mark .sb { margin-left: 0.4rem; }
+.res-mark b { font-size: 1.0625rem; font-weight: 600; text-align: right; }
+
+/* Elenco piatto (record e titoli) */
+.res-head, .res { display: grid; grid-template-columns: 7.5rem minmax(0, 1.2fr) 8.5rem minmax(0, 1.6fr); gap: 0.25rem 1rem; align-items: baseline; padding: 0.7rem 0.9rem; }
+.res-head { font: 500 0.6875rem/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.res-head .r { text-align: right; }
+.res { border-top: 1px solid var(--line); }
+.res-date { font: 400 0.8125rem/1.4 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.res-ev { min-width: 0; font-weight: 600; }
+.res-ev .who { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--fed-text); text-decoration: none; }
+.res-ev .who:hover { text-decoration: underline; }
+.res-ev .who i { margin-left: 0.35rem; font: 500 0.6875rem/1 var(--mono); font-style: normal; letter-spacing: 0.08em; color: var(--muted); }
+.res-meet { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; font-size: 0.875rem; color: var(--muted); }
+.vuoto { padding: 1.25rem 0.9rem; color: var(--muted); }
+
+.foot { border-top: 1px solid var(--line); }
+.foot .wrap { padding-block: 1.25rem 2rem; font: 400 0.8125rem/1.5 var(--mono); color: var(--muted); }
+
+@media (max-width: 640px) {
+  .a-head { grid-template-columns: minmax(0, 1fr); }
+  .a-photo { max-width: 12rem; }
+  .g-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name mark" "tags tags"; gap: 0.2rem 0.75rem; }
+  .g-name { grid-area: name; }
+  .g-row .res-mark { grid-area: mark; }
+  .g-row .g-tags { grid-area: tags; }
+  .g-row .g-tags:empty { display: none; }
+  .res-head { display: none; }
+  .res { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ev mark" "date date" "meet meet"; gap: 0.2rem 0.75rem; }
+  .res-ev { grid-area: ev; }
+  .res > .res-mark { grid-area: mark; grid-template-columns: auto 1.7rem; }
+  .res-date { grid-area: date; }
+  .res-meet { grid-area: meet; font-size: 0.8125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fed-card .cta span { transition: none; }
+}
+
+.caricamento { padding: 3rem 0; color: var(--muted); font: 500 0.9375rem/1.5 var(--mono); }
+.avvisi { background: var(--surface); border-top: 3px solid #B45309; color: var(--ink); font: 500 0.8125rem/1.5 var(--mono); }
+.avvisi[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="bozza" id="bozza" hidden><div class="wrap">Bozza con dati di esempio. Nomi, foto e risultati sono segnaposto da sostituire con quelli reali.</div></div>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#" data-go=""><span class="brand-logo" id="logo-squadra" hidden></span><span>GSH Sempione '82<small>ATLETICA PARALIMPICA · RISULTATI</small></span></a>
+    <nav class="nav" aria-label="Sezioni del sito">
+      <a href="#" data-go="" data-nav="home">Home</a>
+      <a href="#fispes" data-go="fispes" data-nav="fispes" data-fed="fispes">FISPES</a>
+      <a href="#fisdir" data-go="fisdir" data-nav="fisdir" data-fed="fisdir">FISDIR</a>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<div class="avvisi" id="avvisi" hidden></div>
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+
+<script src="config.js"></script>
+<script>
+
+(function () {
+  /* ====== IMPOSTAZIONI ====== */
+  var BOZZA = false;
+  var SQUADRA = "GSH Sempione '82";
+  var LOGO_SQUADRA = 'assets/logo-sempione.jpg'; // immagine del logo della squadra, oppure null
+
+  var FEDERAZIONI = {
+    fispes: {
+      sigla: 'FISPES',
+      nome: 'Federazione Italiana Sport Paralimpici e Sperimentali',
+      descr: 'Atleti con disabilità fisica e sensoriale.',
+      logo: 'assets/logo-fispes.png'
+    },
+    fisdir: {
+      sigla: 'FISDIR',
+      nome: 'Federazione Italiana Sport Paralimpici degli Intellettivo Relazionali',
+      descr: 'Atleti con disabilità intellettivo-relazionale.',
+      logo: 'assets/logo-fisdir.png'
+    }
+  };
+
+  /* ====== LETTURA DEI DATI DAL FOGLIO ====== */
+  var CFG = window.CONFIG || {};
+  var AVVISI = [];
+  var COPIA_RISERVA = false;
+  var PRONTO = false;
+  var ATLETI = [];
+
+  function parseCSV(t) {
+    var rows = [], row = [], f = '', q = false, i, c;
+    t = String(t).replace(/^\uFEFF/, '');
+    for (i = 0; i < t.length; i++) {
+      c = t.charAt(i);
+      if (q) {
+        if (c === '"') { if (t.charAt(i + 1) === '"') { f += '"'; i++; } else q = false; }
+        else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && t.charAt(i + 1) === '\n') i++;
+        row.push(f); f = ''; rows.push(row); row = [];
+      } else f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function chiave(h) {
+    return String(h || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  }
+  function comeOggetti(rows) {
+    if (!rows.length) return [];
+    var head = rows[0].map(chiave), out = [];
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r.some(function (c) { return String(c).trim() !== ''; })) continue;
+      var o = { _riga: i + 1 };
+      head.forEach(function (h, j) { if (h) o[h] = String(r[j] == null ? '' : r[j]).trim(); });
+      out.push(o);
+    }
+    return out;
+  }
+  function campo(o, nomi) {
+    var chiavi = Object.keys(o), i, k;
+    for (i = 0; i < nomi.length; i++) if (Object.prototype.hasOwnProperty.call(o, nomi[i])) return o[nomi[i]];
+    for (i = 0; i < nomi.length; i++) {
+      k = chiavi.filter(function (x) { return x.indexOf(nomi[i]) === 0; })[0];
+      if (k !== undefined) return o[k];
+    }
+    return '';
+  }
+  function slug(s) {
+    return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function normData(s) {
+    s = String(s || '').trim();
+    if (!s) return null;
+    var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    var y, mo, d;
+    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else {
+      m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);
+      if (!m) return null;
+      d = +m[1]; mo = +m[2]; y = +m[3]; if (y < 100) y += 2000;
+    }
+    if (mo < 1 || mo > 12 || d < 1 || d > 31 || y < 1990 || y > 2100) return null;
+    return y + '-' + p2(mo) + '-' + p2(d);
+  }
+  // Porta qualunque scrittura sensata a: 1:25.62 | 9.23 | 17.93 | DNF | DQ
+  function normPrest(s, gara) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return null;
+    var u = s.toUpperCase();
+    if (/^(DNF|DQ|NM|DNS|NH)$/.test(u)) return u;
+    s = s.replace(/[“”″]/g, '"').replace(/[’′‘]/g, "'").replace(/\s*m$/i, '');
+    var m;
+    if (isMisura(gara)) {
+      m = s.replace(',', '.').match(/^(\d+(?:\.\d+)?)$/);
+      if (m) return m[1];
+    }
+    m = s.match(/^(?:(\d+)['’:])?(\d{1,2})["”.,](\d{1,2})$/);
+    if (m) {
+      var cc = m[3].length === 1 ? m[3] + '0' : m[3];
+      if (m[1]) return (+m[1]) + ':' + p2(+m[2]) + '.' + cc;
+      return (+m[2]) + '.' + cc;
+    }
+    m = s.match(/^(\d+):(\d{1,2})$/);
+    if (m && !isMisura(gara)) return (+m[1]) + ':' + p2(+m[2]) + '.00';
+    return undefined;
+  }
+  function normGara(s) {
+    s = String(s || '').replace(/\s+/g, ' ').trim();
+    s = s.replace(/^(\d+)\s*m\b/i, '$1 m');
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  }
+  function normNote(s) {
+    return String(s || '').split(/[;,]/).map(function (t) { t = t.trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ''; })
+      .filter(Boolean);
+  }
+  function fedDa(s) {
+    var l = String(s || '').toLowerCase(), out = [];
+    if (l.indexOf('fispes') >= 0) out.push('fispes');
+    if (l.indexOf('fisdir') >= 0) out.push('fisdir');
+    return out;
+  }
+  function fotoUrl(s) {
+    s = String(s || '').trim();
+    if (!s) return null;
+    var m = s.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || s.match(/[?&]id=([\w-]+)/) || s.match(/drive\.google\.com\/thumbnail\?id=([\w-]+)/);
+    if (!m && /^[\w-]{25,}$/.test(s)) m = [null, s];
+    if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w600';
+    if (/^https?:\/\//i.test(s) || /^[\w\-\/.]+\.(jpe?g|png|webp)$/i.test(s)) return s;
+    return null;
+  }
+  function costruisci(risRows, atlRows) {
+    var mappa = {}, elenco = [];
+    function prendi(nome, cognome) {
+      var id = slug(nome + ' ' + cognome);
+      if (!mappa[id]) { mappa[id] = { id: id, feds: [], nome: nome, cognome: cognome, foto: null, classi: [], risultati: [] }; elenco.push(mappa[id]); }
+      return mappa[id];
+    }
+    function aggiungi(lista, v) { if (v && lista.indexOf(v) < 0) lista.push(v); }
+    atlRows.forEach(function (o) {
+      var nome = campo(o, ['nome']), cog = campo(o, ['cognome']);
+      if (!nome || !cog) { AVVISI.push('Atleti, riga ' + o._riga + ': manca nome o cognome'); return; }
+      var a = prendi(nome, cog);
+      fedDa(campo(o, ['federazione'])).forEach(function (f) { aggiungi(a.feds, f); });
+      campo(o, ['classi', 'classe']).split(/[,;\/\s]+/).filter(Boolean).forEach(function (c) { aggiungi(a.classi, c.toUpperCase()); });
+      a.foto = fotoUrl(campo(o, ['foto']));
+      a.nascita = campo(o, ['annodinascita', 'nascita']) || undefined;
+    });
+    risRows.forEach(function (o) {
+      var nome = campo(o, ['nome']), cog = campo(o, ['cognome']);
+      var gara = normGara(campo(o, ['gara']));
+      var dat = normData(campo(o, ['data']));
+      if (!nome && !cog && !gara) return;
+      if (!nome || !cog) { AVVISI.push('Risultati, riga ' + o._riga + ': manca nome o cognome'); return; }
+      if (!dat) { AVVISI.push('Risultati, riga ' + o._riga + ': data non valida'); return; }
+      if (!gara) { AVVISI.push('Risultati, riga ' + o._riga + ': manca la gara'); return; }
+      var pr = normPrest(campo(o, ['prestazione']), gara);
+      if (pr === null || pr === undefined) { AVVISI.push('Risultati, riga ' + o._riga + ': prestazione non leggibile'); return; }
+      var fine = normData(campo(o, ['datafine']));
+      var a = prendi(nome, cog);
+      fedDa(campo(o, ['federazione'])).forEach(function (f) { aggiungi(a.feds, f); });
+      var cl = campo(o, ['classe']);
+      if (cl && !a.classi.length) a.classi = cl.split(/[,;\/\s]+/).filter(Boolean).map(function (c) { return c.toUpperCase(); });
+      a.risultati.push({ data: dat, fine: (fine && fine > dat) ? fine : null, evento: campo(o, ['evento']), gara: gara, prest: pr, note: normNote(campo(o, ['note'])) });
+    });
+    elenco.forEach(function (a) {
+      a.feds.sort(function (x, y) { return (x === 'fispes' ? 0 : 1) - (y === 'fispes' ? 0 : 1); });
+      if (!a.feds.length) { a.feds = ['fispes']; AVVISI.push('Atleta ' + a.nome + ' ' + a.cognome + ': federazione non indicata'); }
+      if (!a.classi.length) delete a.classi;
+    });
+    return elenco;
+  }
+  function scarica(url) {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var t = ctl ? setTimeout(function () { ctl.abort(); }, 10000) : null;
+    return fetch(url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(function (r) {
+      if (t) clearTimeout(t);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    });
+  }
+  function leggiPar(urlRis, urlAtl) {
+    return Promise.all([scarica(urlRis), scarica(urlAtl)]).then(function (t) {
+      var ris = comeOggetti(parseCSV(t[0])), atl = comeOggetti(parseCSV(t[1]));
+      if (!ris.length) throw new Error('Foglio Risultati vuoto');
+      return costruisci(ris, atl);
+    });
+  }
+  function caricaDati() {
+    var copia = function () {
+      COPIA_RISERVA = true; AVVISI = [];
+      return leggiPar(CFG.COPIA_RISULTATI || 'data/risultati.csv', CFG.COPIA_ATLETI || 'data/atleti.csv');
+    };
+    if (CFG.RISULTATI_CSV && CFG.ATLETI_CSV) {
+      return leggiPar(CFG.RISULTATI_CSV, CFG.ATLETI_CSV).catch(function (e) {
+        if (window.console) console.warn('Foglio non raggiungibile, uso la copia di riserva:', e);
+        return copia();
+      });
+    }
+    return copia();
+  }
+
+
+  var app = document.getElementById('app');
+  var MISURA = /salto|lancio|getto|peso|disco|giavellotto|vortex|lungo|clava|martello/i;
+  var STAFFETTA = /^(staffetta|\d+x)/i;
+  var MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function plural(n, s, p) { return n + ' ' + (n === 1 ? s : p); }
+  function isMisura(g) { return MISURA.test(g); }
+  function isStaffetta(g) { return STAFFETTA.test(g); }
+  // Semifinali e finali contano come la stessa gara (100 m finale diventa 100 m)
+  function base(g) { return g.replace(/\s+(semifinale|finale)$/i, ''); }
+  function valore(r) {
+    if (!/^\d/.test(r.prest)) return NaN;
+    if (isMisura(r.gara)) return parseFloat(r.prest);
+    return r.prest.split(':').reduce(function (t, p) { return t * 60 + parseFloat(p); }, 0);
+  }
+  function meglio(a, b) { return isMisura(a.gara) ? valore(a) > valore(b) : valore(a) < valore(b); }
+  function gruppoGara(g) { return isStaffetta(g) ? 2 : (isMisura(g) ? 1 : 0); }
+  function cmpGara(x, y) {
+    var gx = gruppoGara(x), gy = gruppoGara(y);
+    if (gx !== gy) return gx - gy;
+    if (gx === 0) { var d = parseInt(x, 10) - parseInt(y, 10); if (d) return d; }
+    return x.localeCompare(y, 'it');
+  }
+  // Tempi alla maniera italiana: 1'25"62 oppure 9"23. Misure in metri: 17,93 m.
+  function mostra(r) {
+    var p = r.prest;
+    if (!/^\d/.test(p)) return p;
+    if (isMisura(r.gara)) return p.replace('.', ',') + ' m';
+    var mm = p.split(':');
+    if (mm.length === 2) { var s = mm[1].split('.'); return mm[0] + "'" + s[0] + '"' + s[1]; }
+    var t = p.split('.');
+    return t[0] + '"' + t[1];
+  }
+  function dataIt(d, f) {
+    var a = d.split('-'), y = a[0], m = +a[1] - 1, g = +a[2];
+    if (f && f !== d) {
+      var b = f.split('-'), m2 = +b[1] - 1, g2 = +b[2];
+      if (m === m2) return g + '–' + g2 + ' ' + MESI[m] + ' ' + y;
+      return g + ' ' + MESI[m] + ' – ' + g2 + ' ' + MESI[m2] + ' ' + y;
+    }
+    return g + ' ' + MESI[m] + ' ' + y;
+  }
+  function nomeCompleto(a) { return a.nome + ' ' + a.cognome; }
+  function tagKind(t) {
+    var s = t.toLowerCase();
+    if (/^record|^miglior prestazione/.test(s)) return 'rec';
+    if (/^campion/.test(s)) return 'tit';
+    if (s === 'oro' || s === 'argento' || s === 'bronzo') return 'med ' + s;
+    if (s === 'pb') return 'pb';
+    return '';
+  }
+  function tags(note) {
+    return (note || []).map(function (t) { return '<span class="tag ' + tagKind(t) + '">' + esc(t) + '</span>'; }).join('');
+  }
+  function inEvidenza(r) {
+    return (r.note || []).some(function (t) { var k = tagKind(t); return k === 'rec' || k === 'tit'; });
+  }
+
+  // Preparazione dei dati
+  var SB = new Set();
+  function prepara() {
+  SB = new Set();
+  ATLETI.forEach(function (a) {
+    a.risultati.sort(function (x, y) { return x.data < y.data ? 1 : x.data > y.data ? -1 : 0; });
+    var best = {}, freq = {}, anni = {}, gruppi = {};
+    a.risultati.forEach(function (r) {
+      var g = base(r.gara);
+      freq[g] = (freq[g] || 0) + 1;
+      anni[r.data.slice(0, 4)] = 1;
+      if (isStaffetta(g) || isNaN(valore(r))) return;
+      if (!best[g] || meglio(r, best[g])) best[g] = r;
+      var k = r.data.slice(0, 4) + '|' + g;
+      (gruppi[k] = gruppi[k] || []).push(r);
+    });
+    Object.keys(gruppi).forEach(function (k) {
+      var l = gruppi[k];
+      if (l.length < 2) return;
+      var b = l[0];
+      l.forEach(function (r) { if (meglio(r, b)) b = r; });
+      SB.add(b);
+    });
+    a.migliori = Object.keys(best).sort(cmpGara).map(function (g) { return best[g]; });
+    a.gare = Object.keys(freq).sort(cmpGara);
+    a.principali = Object.keys(freq).filter(function (g) { return !isStaffetta(g); })
+      .sort(function (x, y) { return freq[y] - freq[x] || cmpGara(x, y); });
+    a.stagioni = Object.keys(anni).sort();
+  });
+  ATLETI.sort(function (x, y) { return x.cognome.localeCompare(y.cognome, 'it') || x.nome.localeCompare(y.nome, 'it'); });
+  }
+
+  function trova(id) { return ATLETI.filter(function (x) { return x.id === id; })[0]; }
+  function atletiDi(fed) { return ATLETI.filter(function (a) { return a.feds.indexOf(fed) >= 0; }); }
+  function numRisultati(lista) { return lista.reduce(function (n, a) { return n + a.risultati.length; }, 0); }
+  function evidenza(fed, n) {
+    var out = [];
+    ATLETI.forEach(function (a) {
+      if (fed && a.feds.indexOf(fed) < 0) return;
+      a.risultati.forEach(function (r) { if (inEvidenza(r)) out.push({ r: r, a: a }); });
+    });
+    out.sort(function (x, y) {
+      return x.r.data < y.r.data ? 1 : x.r.data > y.r.data ? -1 : x.a.cognome.localeCompare(y.a.cognome, 'it');
+    });
+    return out.slice(0, n);
+  }
+
+  // Componenti
+  function foto(a, grande) {
+    var n = esc(nomeCompleto(a));
+    if (a.foto) return '<div class="ph"><img src="' + esc(a.foto) + '" alt="Foto di ' + n + '" loading="lazy"></div>';
+    var ini = esc((a.nome[0] || '') + (a.cognome[0] || ''));
+    return '<div class="ph empty" role="img" aria-label="Foto di ' + n + ' non ancora inserita"><span class="ini">' + ini + '</span>' +
+      (grande ? '<span class="ph-note">Foto da inserire</span>' : '') + '</div>';
+  }
+  function logoFed(f, extra) {
+    return f.logo ? '<span class="fed-logo"><img src="' + esc(f.logo) + '" alt="Logo ' + esc(f.sigla) + '"></span>' : '';
+  }
+  function cardFed(k) {
+    var f = FEDERAZIONI[k], at = atletiDi(k);
+    return '<a class="fed-card" data-fed="' + k + '" href="#' + k + '" data-go="' + k + '">' +
+      '<span class="top-row"><span class="abbr">' + esc(f.sigla) + '</span>' + logoFed(f) + '</span>' +
+      '<span class="full">' + esc(f.nome) + '</span>' +
+      '<span class="stats"><span>' + esc(plural(at.length, 'atleta', 'atleti')) + '</span><span>' + esc(plural(numRisultati(at), 'risultato', 'risultati')) + '</span></span>' +
+      '<span class="cta">Vedi gli atleti <span aria-hidden="true">→</span></span></a>';
+  }
+  function cardAtleta(a, fed) {
+    return '<a class="ath" data-fed="' + esc(fed) + '" href="#' + esc(a.id) + '" data-go="' + esc(a.id) + '">' +
+      foto(a, false) +
+      '<div class="ath-body"><span class="nm"><small>' + esc(a.nome) + '</small><b>' + esc(a.cognome) + '</b></span>' +
+      (a.classi && a.classi.length ? '<span class="tags">' + a.classi.map(function (c) { return '<span class="cls">' + esc(c) + '</span>'; }).join('') + '</span>' : '') +
+      '<span class="spec">' + esc(a.principali.slice(0, 3).join(' · ')) + '</span></div></a>';
+  }
+  function markHtml(r, conSB) {
+    return '<span class="res-mark"><b>' + esc(mostra(r)) + '</b><span>' +
+      (conSB && SB.has(r) ? '<span class="sb" title="Migliore dell\'anno tra i risultati inseriti">SB</span>' : '') + '</span></span>';
+  }
+  // Elenco piatto: record e titoli
+  function rigaPiatta(x) {
+    var r = x.r, a = x.a;
+    return '<li class="res" data-fed="' + esc(a.feds[0]) + '">' +
+      '<span class="res-date">' + esc(dataIt(r.data, r.fine)) + '</span>' +
+      '<span class="res-ev"><a class="who" href="#' + esc(a.id) + '" data-go="' + esc(a.id) + '">' + esc(nomeCompleto(a)) +
+      '<i>' + esc(FEDERAZIONI[a.feds[0]].sigla) + '</i></a>' + esc(r.gara) + '</span>' +
+      markHtml(r, false) +
+      '<span class="res-meet"><span>' + esc(r.evento) + '</span><span class="g-tags">' + tags(r.note) + '</span></span></li>';
+  }
+  function elencoPiatto(items) {
+    if (!items.length) return '<div class="res-wrap"><p class="vuoto">Nessun risultato inserito.</p></div>';
+    return '<div class="res-wrap"><div class="res-head" aria-hidden="true"><span>Data</span><span>Atleta e gara</span><span class="r">Prestazione</span><span>Manifestazione</span></div>' +
+      '<ul>' + items.map(rigaPiatta).join('') + '</ul></div>';
+  }
+  // Scheda atleta: manifestazioni con le loro gare
+  function blocchi(rs) {
+    var ordine = [], mappa = {};
+    rs.forEach(function (r) {
+      var k = r.data + '|' + (r.fine || '') + '|' + r.evento;
+      if (!mappa[k]) { mappa[k] = { data: r.data, fine: r.fine, evento: r.evento, righe: [] }; ordine.push(k); }
+      mappa[k].righe.push(r);
+    });
+    return '<div class="res-wrap">' + ordine.map(function (k) {
+      var e = mappa[k];
+      return '<div class="ev-block"><div class="ev-h"><span class="ev-date">' + esc(dataIt(e.data, e.fine)) + '</span><span class="ev-name">' + esc(e.evento) + '</span></div><ul>' +
+        e.righe.map(function (r) {
+          return '<li class="g-row"><span class="g-name">' + esc(r.gara) + '</span>' + markHtml(r, true) + '<span class="g-tags">' + tags(r.note) + '</span></li>';
+        }).join('') + '</ul></div>';
+    }).join('') + '</div>';
+  }
+
+  // Pagine
+  function paginaHome() {
+    var tot = numRisultati(ATLETI);
+    var anni = {};
+    ATLETI.forEach(function (a) { a.stagioni.forEach(function (y) { anni[y] = 1; }); });
+    var ys = Object.keys(anni).sort();
+    return '<section class="hero"><div class="wrap hero-in"><div class="hero-txt">' +
+      '<p class="eyebrow">Atletica paralimpica · Stagioni ' + esc(ys[0]) + (ys.length > 1 ? '–' + esc(ys[ys.length - 1]) : '') + '</p>' +
+      '<h1 tabindex="-1">Risultati della squadra</h1>' +
+      '<p class="lead">Gli atleti del ' + esc(SQUADRA) + ', divisi per federazione, con la scheda e i risultati di ciascuno.</p>' +
+      '<p class="stats">' + esc(plural(ATLETI.length, 'atleta', 'atleti')) + ' · ' + esc(plural(tot, 'risultato', 'risultati')) + '</p>' +
+      '</div>' + (LOGO_SQUADRA ? '<img class="hero-logo" src="' + esc(LOGO_SQUADRA) + '" alt="Logo ' + esc(SQUADRA) + '">' : '') +
+      '</div></section>' +
+      '<div class="wrap stack">' +
+      '<section aria-labelledby="h-fed"><div class="sec-h"><h2 id="h-fed">Federazioni</h2></div><div class="feds">' +
+      Object.keys(FEDERAZIONI).map(cardFed).join('') + '</div></section>' +
+      '<section aria-labelledby="h-ev"><div class="sec-h"><h2 id="h-ev">Record e titoli recenti</h2><span class="meta">Tutte le federazioni</span></div>' +
+      elencoPiatto(evidenza(null, 8)) + '</section></div>';
+  }
+
+  function paginaFed(k) {
+    var f = FEDERAZIONI[k], at = atletiDi(k);
+    return '<div class="wrap" data-fed="' + k + '">' +
+      '<nav class="crumbs" aria-label="Percorso"><a href="#" data-go="">Home</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(f.sigla) + '</span></nav>' +
+      '<section class="fed-head"><p class="eyebrow">Federazione</p><h1 tabindex="-1">' + esc(f.sigla) + '</h1>' +
+      '<p class="lead">' + esc(f.nome) + '. ' + esc(f.descr) + '</p>' +
+      '<p class="stats">' + esc(plural(at.length, 'atleta', 'atleti')) + ' · ' + esc(plural(numRisultati(at), 'risultato', 'risultati')) + '</p>' +
+      logoFed(f) + '</section></div>' +
+      '<div class="wrap stack" data-fed="' + k + '">' +
+      '<section aria-labelledby="h-at"><div class="sec-h"><h2 id="h-at">Atleti</h2><span class="meta">In ordine alfabetico</span></div><div class="ath-grid">' +
+      at.map(function (a) { return cardAtleta(a, k); }).join('') + '</div></section>' +
+      '<section aria-labelledby="h-ev"><div class="sec-h"><h2 id="h-ev">Record e titoli recenti</h2><span class="meta">' + esc(f.sigla) + '</span></div>' +
+      elencoPiatto(evidenza(k, 8)) + '</section></div>';
+  }
+
+  var daFed = null; // federazione da cui si è arrivati alla scheda atleta
+
+  function paginaAtleta(a) {
+    var fed = (daFed && a.feds.indexOf(daFed) >= 0) ? daFed : a.feds[0];
+    var f = FEDERAZIONI[fed];
+    var anni = [];
+    a.risultati.forEach(function (r) { var y = r.data.slice(0, 4); if (anni.indexOf(y) < 0) anni.push(y); });
+    var gruppi = anni.map(function (y) {
+      var rs = a.risultati.filter(function (r) { return r.data.slice(0, 4) === y; });
+      return '<h3 class="yr">' + esc(y) + '<span>' + esc(plural(rs.length, 'risultato', 'risultati')) + '</span></h3>' + blocchi(rs);
+    }).join('');
+    if (!anni.length) gruppi = '<div class="res-wrap"><p class="vuoto">Nessun risultato inserito.</p></div>';
+
+    var migliori = a.migliori.map(function (r) {
+      return '<div class="best"><div class="b-ev">' + esc(base(r.gara)) + '</div>' +
+        '<div class="b-mark">' + esc(mostra(r)) + '</div>' +
+        '<div class="b-meet">' + esc(dataIt(r.data, r.fine)) + '</div></div>';
+    }).join('');
+
+    var fatti = '<dt>Federazione</dt><dd>' + a.feds.map(function (k) { return esc(FEDERAZIONI[k].sigla); }).join(' e ') + '</dd>';
+    if (a.nascita) fatti += '<dt>Nascita</dt><dd>' + esc(a.nascita) + '</dd>';
+    if (a.societa) fatti += '<dt>Società</dt><dd>' + esc(a.societa) + '</dd>';
+    if (a.classi && a.classi.length) fatti += '<dt>Classi</dt><dd class="tags">' + a.classi.map(function (c) { return '<span class="cls">' + esc(c) + '</span>'; }).join('') + '</dd>';
+    fatti += '<dt>Stagioni</dt><dd>' + esc(a.stagioni.join(', ')) + '</dd>';
+    fatti += '<dt>Gare</dt><dd>' + esc(a.gare.join(', ')) + '</dd>';
+
+    return '<div class="wrap" data-fed="' + fed + '">' +
+      '<nav class="crumbs" aria-label="Percorso"><a href="#" data-go="">Home</a><span aria-hidden="true">/</span>' +
+      '<a href="#' + fed + '" data-go="' + fed + '">' + esc(f.sigla) + '</a><span aria-hidden="true">/</span>' +
+      '<span aria-current="page">' + esc(nomeCompleto(a)) + '</span></nav>' +
+      '<header class="a-head"><div class="a-photo">' + foto(a, true) + '</div>' +
+      '<div class="a-info"><p class="a-eyebrow">' + esc(f.sigla) + ' · Atleta</p>' +
+      '<h1 tabindex="-1"><span>' + esc(a.nome) + '</span>' + esc(a.cognome) + '</h1>' +
+      '<dl class="facts">' + fatti + '</dl></div></header></div>' +
+      '<div class="wrap stack" data-fed="' + fed + '">' +
+      '<section aria-labelledby="h-mp"><div class="sec-h"><h2 id="h-mp">Migliori prestazioni</h2><span class="meta">Tra i risultati inseriti</span></div>' +
+      '<div class="bests">' + migliori + '</div></section>' +
+      '<section aria-labelledby="h-ri"><div class="sec-h"><h2 id="h-ri">Risultati</h2><span class="meta">' + esc(plural(a.risultati.length, 'gara', 'gare')) + '</span></div>' +
+      gruppi + '</section></div>';
+  }
+
+  // Navigazione
+  var corrente = location.hash.slice(1);
+
+  function render() {
+    if (!PRONTO) return;
+    var a = trova(corrente);
+    var tipo = 'home';
+    if (a) { app.innerHTML = paginaAtleta(a); tipo = (daFed && a.feds.indexOf(daFed) >= 0) ? daFed : a.feds[0]; }
+    else if (FEDERAZIONI[corrente]) { app.innerHTML = paginaFed(corrente); tipo = corrente; }
+    else { corrente = ''; app.innerHTML = paginaHome(); }
+    document.querySelectorAll('[data-nav]').forEach(function (l) {
+      if (l.getAttribute('data-nav') === tipo) l.setAttribute('aria-current', 'page');
+      else l.removeAttribute('aria-current');
+    });
+  }
+  function vai(r) {
+    if (r === corrente) return;
+    var eraFed = FEDERAZIONI[corrente] ? corrente : null;
+    var eraAtleta = !!trova(corrente);
+    if (trova(r)) { if (eraFed) daFed = eraFed; else if (!eraAtleta) daFed = null; }
+    else daFed = null;
+    corrente = r;
+    try { location.hash = r; } catch (e) { /* il sito funziona anche senza */ }
+    render();
+    window.scrollTo(0, 0);
+    var h = app.querySelector('h1');
+    if (h) h.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest ? e.target.closest('a[data-go]') : null;
+    if (!l || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    vai(l.getAttribute('data-go'));
+  });
+  window.addEventListener('hashchange', function () {
+    var r = location.hash.slice(1);
+    if (r !== corrente) { corrente = r; render(); window.scrollTo(0, 0); }
+  });
+
+  function piede() {
+    var ultimo = '';
+    ATLETI.forEach(function (a) { a.risultati.forEach(function (r) { var f = r.fine || r.data; if (f > ultimo) ultimo = f; }); });
+    var t = SQUADRA + (ultimo ? ' · Ultima gara inserita: ' + dataIt(ultimo) : '') + '.';
+    if (COPIA_RISERVA && CFG.RISULTATI_CSV) t += ' Dati dalla copia di riserva.';
+    document.getElementById('foot').textContent = t;
+    var av = document.getElementById('avvisi');
+    if (AVVISI.length) {
+      av.hidden = false;
+      av.textContent = 'Attenzione: ' + AVVISI.length + (AVVISI.length === 1 ? ' riga del Foglio non è stata letta' : ' righe del Foglio non sono state lette') +
+        '. ' + AVVISI.slice(0, 6).join('; ') + (AVVISI.length > 6 ? '; …' : '.');
+    } else av.hidden = true;
+  }
+  document.getElementById('bozza').hidden = !BOZZA;
+  if (LOGO_SQUADRA) {
+    var lq = document.getElementById('logo-squadra');
+    lq.innerHTML = '<img src="' + esc(LOGO_SQUADRA) + '" alt="Logo ' + esc(SQUADRA) + '">';
+    lq.hidden = false;
+  }
+  app.innerHTML = '<div class="wrap"><p class="caricamento">Caricamento dei risultati…</p></div>';
+  caricaDati().then(function (lista) {
+    ATLETI = lista; PRONTO = true; prepara(); piede(); render();
+  }, function (e) {
+    app.innerHTML = '<div class="wrap"><p class="caricamento">Non riesco a leggere i risultati in questo momento. Riprova tra poco.</p></div>';
+    if (window.console) console.error(e);
+  });
+})();
+</script>
+</body>
+</html>
