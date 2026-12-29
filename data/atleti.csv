@@ -1,30 +1,30 @@
-Cognome,Nome,Federazione/i,Classi,Anno di nascita,Foto (nome file)
-Bagaini,Riccardo,FISPES,T47,,
-Beltrami,Matteo,FISDIR,,,
-Bionda,Samuel,FISDIR,,,
-Cavallero,Edoardo,FISPES,T37,,
-Cicchetti,Marco,FISPES,T44,,
-Corsini,Andrea,FISDIR,,,
-Diabang,Omar,FISPES,F57,,
-Dughera,Micol,FISDIR,,,
-Fornara,Alessandro,FISPES,T37,,
-Forte,Tommaso Filippo,FISDIR,,,
-Friscia,Alessia,FISPES,T47,,
-Gaspari,Claudio,FISDIR,,,
-Giorio,Maria,FISPES,F40,,
-Gori,Stefano,FISPES,"T11, F11",,
-Gullì,Giuliana,FISPES,"T44, F44",,
-Kuutio,Martin,FISPES,"T37, F37",,
-Manigrasso,Simone,FISPES,T64,,
-Milano,Arianna,FISPES,"T11, F11",,
-Morana,Davide Bartolo,FISPES,T62,,
-Morandi,Stefano,FISPES + FISDIR,"T20, F20",,
-Morato,Laura,FISPES,T54,,
-Muratorio,Emanuele,FISPES,T38,,
-Pellanda,Andrea,FISDIR,,,
-Perez,Mario,FISPES,F52,,
-Preioni,Doriano,FISDIR,,,
-Punchia,Elisa,FISDIR,,,
-Ruta,Emanuele,FISPES,F32,,
-Terraneo,Andrea,FISPES,T35,,
-Zani,Nicholas,FISPES,T33,,
+Cognome,Nome,Federazione/i,Classi,Anno di nascita,Foto (nome file),Stato,Stagione confermata
+Bagaini,Riccardo,FISPES,T47,,,Attivo,2026
+Beltrami,Matteo,FISDIR,,,,Attivo,2026
+Bionda,Samuel,FISDIR,,,,Attivo,2026
+Cavallero,Edoardo,FISPES,T37,,,Attivo,2026
+Cicchetti,Marco,FISPES,T44,,,Attivo,2026
+Corsini,Andrea,FISDIR,,,,Attivo,2026
+Diabang,Omar,FISPES,F57,,,Attivo,2026
+Dughera,Micol,FISDIR,,,,Attivo,2026
+Fornara,Alessandro,FISPES,T37,,,Attivo,2026
+Forte,Tommaso Filippo,FISDIR,,,,Attivo,2026
+Friscia,Alessia,FISPES,T47,,,Attivo,2026
+Gaspari,Claudio,FISDIR,,,,Attivo,2026
+Giorio,Maria,FISPES,F40,,,Attivo,2026
+Gori,Stefano,FISPES,"T11, F11",,,Attivo,2026
+Gullì,Giuliana,FISPES,"T44, F44",,,Attivo,2026
+Kuutio,Martin,FISPES,"T37, F37",,,Attivo,2026
+Manigrasso,Simone,FISPES,T64,,,Attivo,2026
+Milano,Arianna,FISPES,"T11, F11",,,Attivo,2026
+Morana,Davide Bartolo,FISPES,T62,,,Attivo,2026
+Morandi,Stefano,FISPES + FISDIR,"T20, F20",,,Attivo,2026
+Morato,Laura,FISPES,T54,,,Attivo,2026
+Muratorio,Emanuele,FISPES,T38,,,Attivo,2026
+Pellanda,Andrea,FISDIR,,,,Attivo,2026
+Perez,Mario,FISPES,F52,,,Attivo,2026
+Preioni,Doriano,FISDIR,,,,Attivo,2026
+Punchia,Elisa,FISDIR,,,,Attivo,2026
+Ruta,Emanuele,FISPES,F32,,,Attivo,2026
+Terraneo,Andrea,FISPES,T35,,,Attivo,2026
+Zani,Nicholas,FISPES,T33,,,Attivo,2026

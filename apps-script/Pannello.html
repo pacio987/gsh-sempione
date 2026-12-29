@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { font: 13px/1.4 Arial, sans-serif; color: #1b2330; margin: 0; padding: 14px 16px 70px; }
+  h2 { font-size: 15px; margin: 18px 0 8px; color: #1745c9; }
+  .tabs { display: flex; gap: 6px; border-bottom: 2px solid #1745c9; margin-bottom: 10px; }
+  .tabs button { border: 0; background: #e8edfb; color: #1745c9; padding: 8px 14px; font: inherit; font-weight: bold; cursor: pointer; border-radius: 6px 6px 0 0; }
+  .tabs button.on { background: #1745c9; color: #fff; }
+  label { display: block; font-size: 12px; color: #4a5568; margin-bottom: 2px; }
+  input, select { font: inherit; padding: 5px 6px; border: 1px solid #b6bfd1; border-radius: 4px; background: #fff; max-width: 100%; }
+  input:focus, select:focus { outline: 2px solid #8fa8ee; border-color: #1745c9; }
+  .campi { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .campi > div { min-width: 140px; }
+  #evento { width: 360px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 6px; }
+  th { text-align: left; font-size: 11px; color: #4a5568; padding: 4px 4px; font-weight: normal; }
+  td { padding: 3px 4px; vertical-align: top; }
+  td.az { white-space: nowrap; }
+  .a-sel { width: 190px; } .f-sel { width: 82px; } .g-in { width: 130px; }
+  .t-sel { width: 78px; }
+  .p-min, .p-cent { width: 46px; } .p-sec { width: 46px; } .p-m { width: 80px; } .p-e { width: 70px; }
+  .p-wrap { white-space: nowrap; }
+  .p-wrap span.sep { color: #4a5568; padding: 0 1px; }
+  .n-in { width: 150px; } .n-add { width: 24px; padding: 5px 0; }
+  button.pic { border: 1px solid #b6bfd1; background: #fff; border-radius: 4px; padding: 4px 8px; cursor: pointer; font: inherit; }
+  button.pic:hover { background: #eef2ff; }
+  button.main { background: #1745c9; color: #fff; border: 0; border-radius: 5px; padding: 9px 18px; font: inherit; font-weight: bold; cursor: pointer; }
+  button.main:disabled { background: #8d9bc4; cursor: default; }
+  button.sec { background: #fff; color: #1745c9; border: 1px solid #1745c9; border-radius: 5px; padding: 8px 14px; font: inherit; cursor: pointer; }
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; background: #f4f6fc; border-top: 1px solid #cfd6ea; padding: 10px 16px; display: flex; gap: 10px; align-items: center; }
+  #msg { margin-top: 12px; padding: 10px 12px; border-radius: 6px; display: none; }
+  #msg.ok { display: block; background: #e6f6ea; border: 1px solid #8fd0a1; }
+  #msg.ko { display: block; background: #fdeaea; border: 1px solid #e29a9a; }
+  #msg ul { margin: 6px 0 0 18px; padding: 0; }
+  .nota { color: #4a5568; font-size: 12px; margin: 4px 0 0; }
+  section[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="tabs">
+  <button type="button" id="b-ris" class="on">Aggiungi risultati</button>
+  <button type="button" id="b-atl">Nuovo atleta</button>
+  <button type="button" id="b-sta">Stagione: chi resta in squadra</button>
+</div>
+
+<section id="s-ris">
+  <h2>La manifestazione</h2>
+  <div class="campi">
+    <div><label for="evento">Evento (scegli dall'elenco o scrivi il nome)</label><input id="evento" list="l-eventi" autocomplete="off"></div>
+    <div><label for="data">Data</label><input id="data" type="date"></div>
+    <div><label for="datafine">Data fine (solo se dura più giorni)</label><input id="datafine" type="date"></div>
+  </div>
+  <datalist id="l-eventi"></datalist>
+  <datalist id="l-gare"></datalist>
+
+  <h2>I risultati</h2>
+  <table>
+    <thead><tr><th>Atleta</th><th>Federazione</th><th>Gara</th><th>Tipo</th><th>Prestazione</th><th>Note (facoltative)</th><th></th></tr></thead>
+    <tbody id="righe"></tbody>
+  </table>
+  <p class="nota">Tempo: minuti (solo se c'è), secondi e decimi o centesimi: 12"37 si scrive 12 e 37; 1'25"62 si scrive 1, 25 e 62. Misura: in metri, per esempio 6,93.</p>
+  <p><button type="button" class="sec" id="piu">+ Aggiungi riga</button></p>
+</section>
+
+<section id="s-atl" hidden>
+  <h2>Nuovo atleta</h2>
+  <div class="campi">
+    <div><label for="a-cognome">Cognome</label><input id="a-cognome" autocomplete="off"></div>
+    <div><label for="a-nome">Nome</label><input id="a-nome" autocomplete="off"></div>
+    <div><label for="a-fed">Federazione</label>
+      <select id="a-fed"><option value="">— scegli —</option><option>FISPES</option><option>FISDIR</option><option>FISDIR + FISPES</option></select></div>
+    <div><label for="a-classi">Classi (per esempio T47 oppure F11, T11)</label><input id="a-classi" autocomplete="off"></div>
+    <div><label for="a-anno">Anno di nascita (facoltativo)</label><input id="a-anno" type="number" min="1930" max="2030" style="width:90px"></div>
+  </div>
+  <p class="nota">Per gli atleti FISDIR le classi si possono lasciare vuote. La foto si aggiunge poi nella colonna "Foto" del tab "Atleti".</p>
+  <p><button type="button" class="main" id="salva-atl">Aggiungi l'atleta</button></p>
+</section>
+
+<section id="s-sta" hidden>
+  <h2>Chi è in squadra nella stagione</h2>
+  <div class="campi">
+    <div><label for="stagione">Stagione</label><input id="stagione" type="number" min="2000" max="2099" style="width:90px"></div>
+  </div>
+  <p class="nota">Lascia la spunta a chi resta in squadra e toglila a chi smette o cambia squadra. Chi non ha la spunta viene archiviato: sparisce dal sito insieme ai suoi risultati, ma i dati restano nel Foglio e si possono riattivare rimettendo la spunta. I nuovi atleti si aggiungono dalla scheda "Nuovo atleta".</p>
+  <table>
+    <thead><tr><th style="width:80px">In squadra</th><th>Atleta</th><th>Federazione</th><th>Classi</th><th>Ultima conferma</th><th>Stato</th></tr></thead>
+    <tbody id="elenco-sta"></tbody>
+  </table>
+  <p><button type="button" class="main" id="salva-sta">Salva la stagione</button></p>
+</section>
+
+<div id="msg" role="status"></div>
+
+<div class="barra" id="barra">
+  <button type="button" class="main" id="salva">Salva i risultati nel Foglio</button>
+  <button type="button" class="sec" id="chiudi">Chiudi</button>
+  <span id="stato" class="nota"></span>
+</div>
+
+<script>
+  var D = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, attrs, children) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); });
+    (children || []).forEach(function (c) { e.appendChild(c); });
+    return e;
+  }
+  function opt(v, t) { return el('option', { value: v, text: t === undefined ? v : t }); }
+
+  function carica() {
+    $('stato').textContent = 'Carico gli elenchi dal Foglio…';
+    google.script.run.withSuccessHandler(function (d) {
+      D = d;
+      d.eventi.forEach(function (e) { $('l-eventi').appendChild(opt(e)); });
+      d.gare.forEach(function (g) { $('l-gare').appendChild(opt(g)); });
+      $('stato').textContent = '';
+      riga();
+    }).withFailureHandler(function (e) {
+      $('stato').textContent = '';
+      mostra(false, ['Non riesco a leggere il Foglio: ' + (e && e.message ? e.message : e)]);
+    }).datiPannello();
+  }
+
+  function riga(da) {
+    var tr = el('tr');
+    var sa = el('select', { 'class': 'a-sel' }, [opt('', '— scegli l\'atleta —')]);
+    D.atleti.forEach(function (a, i) { if (a.attivo) sa.appendChild(opt(String(i), a.cognome + ' ' + a.nome)); });
+    var sf = el('select', { 'class': 'f-sel' }, [opt('', '—'), opt('FISPES'), opt('FISDIR')]);
+    var gi = el('input', { 'class': 'g-in', list: 'l-gare', autocomplete: 'off', placeholder: '100 m' });
+    var st = el('select', { 'class': 't-sel' }, [opt('tempo', 'Tempo'), opt('misura', 'Misura'), opt('esito', 'Esito')]);
+    var pmin = el('input', { 'class': 'p-min', type: 'number', min: '0', max: '59', placeholder: 'min' });
+    var psec = el('input', { 'class': 'p-sec', type: 'number', min: '0', max: '59', placeholder: 'sec' });
+    var pcent = el('input', { 'class': 'p-cent', type: 'text', maxlength: '2', placeholder: 'dec.', inputmode: 'numeric' });
+    var tempo = el('span', { 'class': 'p-t' }, [pmin, el('span', { 'class': 'sep', text: '\'' }), psec, el('span', { 'class': 'sep', text: '"' }), pcent]);
+    var pm = el('input', { 'class': 'p-m', type: 'text', placeholder: 'metri', inputmode: 'decimal' });
+    var misura = el('span', { 'class': 'p-ms' }, [pm, el('span', { 'class': 'sep', text: ' m' })]);
+    var pe = el('select', { 'class': 'p-e' }, D.esiti.map(function (x) { return opt(x); }));
+    var esito = el('span', { 'class': 'p-es' }, [pe]);
+    var pw = el('span', { 'class': 'p-wrap' }, [tempo, misura, esito]);
+    var ni = el('input', { 'class': 'n-in', type: 'text', autocomplete: 'off' });
+    var na = el('select', { 'class': 'n-add', title: 'Aggiungi una nota' }, [opt('', '+')].concat(D.note.map(function (x) { return opt(x); })));
+    var bd = el('button', { type: 'button', 'class': 'pic', title: 'Duplica riga (stesso atleta e stessa gara)', text: '⧉' });
+    var bx = el('button', { type: 'button', 'class': 'pic', title: 'Elimina riga', text: '✕' });
+
+    function mostraTipo() {
+      tempo.style.display = st.value === 'tempo' ? '' : 'none';
+      misura.style.display = st.value === 'misura' ? '' : 'none';
+      esito.style.display = st.value === 'esito' ? '' : 'none';
+    }
+    st.addEventListener('change', mostraTipo);
+    sa.addEventListener('change', function () {
+      var a = D.atleti[+sa.value];
+      if (a && a.feds.length === 1) sf.value = a.feds[0]; else sf.value = '';
+    });
+    na.addEventListener('change', function () {
+      if (!na.value) return;
+      var parti = ni.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      if (parti.indexOf(na.value) < 0) parti.push(na.value);
+      ni.value = parti.join(', ');
+      na.value = '';
+    });
+    bx.addEventListener('click', function () { tr.parentNode.removeChild(tr); if (!$('righe').children.length) riga(); });
+    bd.addEventListener('click', function () { riga({ a: sa.value, f: sf.value, g: gi.value, t: st.value }, tr); });
+
+    [sa, sf, gi, st, pw, ni, na].forEach(function (c) { tr.appendChild(el('td', {}, [c])); });
+    tr.appendChild(el('td', { 'class': 'az' }, [bd, document.createTextNode(' '), bx]));
+    var ref = arguments[1];
+    if (ref && ref.nextSibling) $('righe').insertBefore(tr, ref.nextSibling); else $('righe').appendChild(tr);
+    if (da) { sa.value = da.a; sf.value = da.f; gi.value = da.g; st.value = da.t; }
+    mostraTipo();
+    tr._get = function () {
+      var a = D.atleti[+sa.value];
+      return {
+        vuota: !sa.value && !gi.value.trim() && !pmin.value && !psec.value && !pcent.value && !pm.value.trim() && !ni.value.trim(),
+        cognome: a ? a.cognome : '', nome: a ? a.nome : '', fed: sf.value, gara: gi.value, tipo: st.value,
+        min: pmin.value, sec: psec.value, cent: pcent.value, metri: pm.value, esito: pe.value,
+        note: ni.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+      };
+    };
+    return tr;
+  }
+
+  function mostra(ok, righe, titolo) {
+    var m = $('msg');
+    m.className = ok ? 'ok' : 'ko';
+    m.textContent = '';
+    if (titolo) m.appendChild(el('b', { text: titolo }));
+    if (righe && righe.length) {
+      var ul = el('ul');
+      righe.forEach(function (r) { ul.appendChild(el('li', { text: r })); });
+      m.appendChild(ul);
+    }
+    m.scrollIntoView({ block: 'nearest' });
+  }
+
+  function salva() {
+    var righe = [], rows = $('righe').children;
+    for (var i = 0; i < rows.length; i++) { var g = rows[i]._get(); if (!g.vuota) righe.push(g); }
+    var p = { evento: $('evento').value, data: $('data').value, dataFine: $('datafine').value, righe: righe };
+    $('salva').disabled = true; $('stato').textContent = 'Salvo nel Foglio…';
+    google.script.run.withSuccessHandler(function (r) {
+      $('salva').disabled = false; $('stato').textContent = '';
+      if (!r.ok) { mostra(false, r.errori, 'Non ho salvato nulla. Correggi e riprova:'); return; }
+      var testo = r.scritte === 1 ? 'Aggiunta 1 riga al tab "Risultati".' : 'Aggiunte ' + r.scritte + ' righe al tab "Risultati".';
+      if (r.doppioni.length) mostra(true, r.doppioni, testo + ' Non ho aggiunto queste, perché già presenti:');
+      else mostra(true, [], testo + ' Il sito si aggiorna entro pochi minuti.');
+      if (r.scritte) { $('righe').textContent = ''; riga(); }
+    }).withFailureHandler(function (e) {
+      $('salva').disabled = false; $('stato').textContent = '';
+      mostra(false, [e && e.message ? e.message : String(e)], 'Errore:');
+    }).aggiungiRisultati(p);
+  }
+
+  function salvaAtleta() {
+    var p = { cognome: $('a-cognome').value, nome: $('a-nome').value, fed: $('a-fed').value, classi: $('a-classi').value, anno: $('a-anno').value };
+    $('salva-atl').disabled = true;
+    google.script.run.withSuccessHandler(function (r) {
+      $('salva-atl').disabled = false;
+      if (!r.ok) { mostra(false, r.errori, 'Non ho aggiunto l\'atleta:'); return; }
+      mostra(true, [], 'Atleta aggiunto. Ora compare nell\'elenco dei risultati.');
+      ['a-cognome', 'a-nome', 'a-classi', 'a-anno'].forEach(function (i) { $(i).value = ''; }); $('a-fed').value = '';
+      google.script.run.withSuccessHandler(function (d) { D = d; aggiornaAtleti(); }).datiPannello();
+    }).withFailureHandler(function (e) {
+      $('salva-atl').disabled = false; mostra(false, [e && e.message ? e.message : String(e)], 'Errore:');
+    }).aggiungiAtleta(p);
+  }
+
+  function aggiornaAtleti() {
+    var rows = $('righe').children;
+    for (var i = 0; i < rows.length; i++) {
+      var sa = rows[i].querySelector('.a-sel'), cur = sa.value ? sa.options[sa.selectedIndex].text : '';
+      sa.textContent = '';
+      sa.appendChild(opt('', '— scegli l\'atleta —'));
+      D.atleti.forEach(function (a, k) { if (a.attivo) sa.appendChild(opt(String(k), a.cognome + ' ' + a.nome)); });
+      for (var j = 0; j < sa.options.length; j++) if (sa.options[j].text === cur) sa.selectedIndex = j;
+    }
+  }
+
+  function disegnaStagione() {
+    var t = $('elenco-sta');
+    t.textContent = '';
+    var ordine = D.atleti.map(function (a, i) { return i; }).sort(function (x, y) {
+      var a = D.atleti[x], b = D.atleti[y];
+      if (a.attivo !== b.attivo) return a.attivo ? -1 : 1;
+      return 0;
+    });
+    ordine.forEach(function (i) {
+      var a = D.atleti[i];
+      var cb = el('input', { type: 'checkbox', 'data-i': String(i) });
+      cb.checked = a.attivo;
+      var tr = el('tr', {}, [
+        el('td', {}, [cb]),
+        el('td', { text: a.cognome + ' ' + a.nome }),
+        el('td', { text: a.fedTesto }),
+        el('td', { text: a.classi }),
+        el('td', { text: a.stagione }),
+        el('td', { text: a.attivo ? 'Attivo' : 'Archiviato' })
+      ]);
+      if (!a.attivo) tr.style.color = '#7a8396';
+      t.appendChild(tr);
+    });
+  }
+
+  function salvaStagione() {
+    var scelte = [];
+    var cbs = $('elenco-sta').querySelectorAll('input[type=checkbox]');
+    for (var i = 0; i < cbs.length; i++) {
+      var a = D.atleti[+cbs[i].getAttribute('data-i')];
+      scelte.push({ cognome: a.cognome, nome: a.nome, attivo: cbs[i].checked });
+    }
+    $('salva-sta').disabled = true;
+    google.script.run.withSuccessHandler(function (r) {
+      $('salva-sta').disabled = false;
+      if (!r.ok) { mostra(false, r.errori, 'Non ho salvato nulla:'); return; }
+      var righe = [];
+      if (r.archiviati.length) righe.push('Archiviati (non compaiono più sul sito): ' + r.archiviati.join(', '));
+      if (r.riattivati.length) righe.push('Riattivati: ' + r.riattivati.join(', '));
+      mostra(true, righe, 'Stagione salvata: ' + r.confermati + ' atleti in squadra. Il sito si aggiorna entro pochi minuti.');
+      google.script.run.withSuccessHandler(function (d) { D = d; disegnaStagione(); aggiornaAtleti(); }).datiPannello();
+    }).withFailureHandler(function (e) {
+      $('salva-sta').disabled = false; mostra(false, [e && e.message ? e.message : String(e)], 'Errore:');
+    }).aggiornaStagione({ stagione: $('stagione').value, atleti: scelte });
+  }
+
+  function scheda(t) {
+    $('s-ris').hidden = t !== 'ris'; $('s-atl').hidden = t !== 'atl'; $('s-sta').hidden = t !== 'sta';
+    $('b-ris').className = t === 'ris' ? 'on' : ''; $('b-atl').className = t === 'atl' ? 'on' : ''; $('b-sta').className = t === 'sta' ? 'on' : '';
+    $('salva').style.display = t === 'ris' ? '' : 'none';
+    $('msg').className = '';
+    if (t === 'sta' && D) disegnaStagione();
+  }
+  var oggi = new Date();
+  $('stagione').value = oggi.getMonth() >= 9 ? oggi.getFullYear() + 1 : oggi.getFullYear();
+  $('b-ris').addEventListener('click', function () { scheda('ris'); });
+  $('b-atl').addEventListener('click', function () { scheda('atl'); });
+  $('b-sta').addEventListener('click', function () { scheda('sta'); });
+  $('salva-sta').addEventListener('click', salvaStagione);
+  $('piu').addEventListener('click', function () { riga(); });
+  $('salva').addEventListener('click', salva);
+  $('salva-atl').addEventListener('click', salvaAtleta);
+  $('chiudi').addEventListener('click', function () { google.script.host.close(); });
+  carica();
+</script>
+</body>
+</html>

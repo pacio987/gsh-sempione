@@ -392,7 +392,7 @@ h1:focus { outline: none; }
     return null;
   }
   function costruisci(risRows, atlRows) {
-    var mappa = {}, elenco = [];
+    var mappa = {}, elenco = [], archiviati = {};
     function prendi(nome, cognome) {
       var id = slug(nome + ' ' + cognome);
       if (!mappa[id]) { mappa[id] = { id: id, feds: [], nome: nome, cognome: cognome, foto: null, classi: [], risultati: [] }; elenco.push(mappa[id]); }
@@ -402,6 +402,7 @@ h1:focus { outline: none; }
     atlRows.forEach(function (o) {
       var nome = campo(o, ['nome']), cog = campo(o, ['cognome']);
       if (!nome || !cog) { AVVISI.push('Atleti, riga ' + o._riga + ': manca nome o cognome'); return; }
+      if (/^archiv/i.test(campo(o, ['stato']))) { archiviati[slug(nome + ' ' + cog)] = true; return; }
       var a = prendi(nome, cog);
       fedDa(campo(o, ['federazione'])).forEach(function (f) { aggiungi(a.feds, f); });
       campo(o, ['classi', 'classe']).split(/[,;\/\s]+/).filter(Boolean).forEach(function (c) { aggiungi(a.classi, c.toUpperCase()); });
@@ -414,6 +415,7 @@ h1:focus { outline: none; }
       var dat = normData(campo(o, ['data']));
       if (!nome && !cog && !gara) return;
       if (!nome || !cog) { AVVISI.push('Risultati, riga ' + o._riga + ': manca nome o cognome'); return; }
+      if (archiviati[slug(nome + ' ' + cog)]) return;
       if (!dat) { AVVISI.push('Risultati, riga ' + o._riga + ': data non valida'); return; }
       if (!gara) { AVVISI.push('Risultati, riga ' + o._riga + ': manca la gara'); return; }
       var pr = normPrest(campo(o, ['prestazione']), gara);
