@@ -1,6 +1,6 @@
 Federazione,Cognome,Nome,Data,Data fine,Evento,Gara,Prestazione,Note,Luogo
 FISPES,Morana,Davide Bartolo,2025-01-12,,Meeting FIDAL,60 m,"7""84",,Bergamo
-FISPES,Cicchetti,Marco,2025-01-19,,Meeting FIDAL,Salto in lungo,"6,82",,Ancona
+FISPES,Cicchetti,Marco,2025-01-19,,Meeting FIDAL,Salto in lungo,"6,81",,Ancona
 FISPES,Morana,Davide Bartolo,2025-01-25,,Meeting FIDAL,60 m,"7""89",,Modena
 FISPES,Manigrasso,Simone,2025-02-08,,Meeting FIDAL,60 m,"7""89",,Modena
 FISPES,Cicchetti,Marco,2025-02-09,,Meeting FIDAL,Salto in lungo,"6,61",,Parma
@@ -709,7 +709,7 @@ FISPES,Bagaini,Riccardo,2022-07-24,,2° Prova CDS FISPES,200 m,"24""87",,Cairate
 FISPES,Bagaini,Riccardo,2022-07-24,,2° Prova CDS FISPES,400 m,"54""81",,Cairate
 FISPES,Cicchetti,Marco,2022-07-24,,2° Prova CDS FISPES,Salto in lungo,"6,60",,Cairate
 FISPES,Bagaini,Riccardo,2022-09-04,,Meeting FIDAL,100 m,"11""28",,Donnas
-FISPES,Cicchetti,Marco,2022-09-04,,Finale CDS FISPES - Coppa Italia Lanci,100 m,"12""27",,Brescia
+FISPES,Cicchetti,Marco,2022-10-01,2022-10-02,Finale CDS FISPES - Coppa Italia Lanci,100 m,"12""27",,Brescia
 FISPES,Bagaini,Riccardo,2022-10-01,2022-10-02,Finale CDS FISPES - Coppa Italia Lanci,100 m,"11""78",,Brescia
 FISPES,Bagaini,Riccardo,2022-10-01,2022-10-02,Finale CDS FISPES - Coppa Italia Lanci,400 m,"54""24",,Brescia
 FISPES,Bagaini,Riccardo,2022-10-01,2022-10-02,Finale CDS FISPES - Coppa Italia Lanci,200 m,"23""55",,Brescia
@@ -762,7 +762,7 @@ FISPES,Cicchetti,Marco,2024-05-11,,CdS Assoluto su pista - fase regionale,100 m,
 FISPES,Cicchetti,Marco,2024-05-19,,Campionati regionali individuali Allievi e Allieve,Salto in lungo,"6,70",,Rieti
 FISPES,Cicchetti,Marco,2024-05-25,,Campionato regionale di società su pista Master (gare extra assoluti),100 m,"12""11",,Colleferro
 FISPES,Cicchetti,Marco,2024-05-25,,Campionato regionale di società su pista Master (gare extra assoluti),200 m,"24""28",,Colleferro
-FISPES,Bagaini,Riccardo,2024-06-08,,WPA Grand Prix,200 m,"23""03",,Jesolo
+FISPES,Bagaini,Riccardo,2024-06-06,2024-06-08,WPA Grand Prix,200 m,"23""03",,Nottwil
 FISPES,Bagaini,Riccardo,2024-06-14,,Grand Prix,400 m,"49""39",,Parigi
 FISPES,Bagaini,Riccardo,2024-06-22,,Campionati piemontesi/valdostani individuali assoluti,400 m,"49""77",,Vercelli
 FISPES,Bagaini,Riccardo,2024-06-29,2024-06-30,Campionati Italiani Assoluti FISPES,400 m,"50""69",,Brescia
@@ -789,8 +789,6 @@ FISPES,Bagaini,Riccardo,2024-10-12,2024-10-13,Finale CDS FISPES - Coppa Italia L
 FISPES,Cicchetti,Marco,2024-10-12,2024-10-13,Finale CDS FISPES - Coppa Italia Lanci,100 m,"12""02",,Roma
 FISPES,Cicchetti,Marco,2024-10-12,2024-10-13,Finale CDS FISPES - Coppa Italia Lanci,Salto in lungo,"6,43",,Roma
 FISPES,Bagaini,Riccardo,2024-10-12,2024-10-13,Finale CDS FISPES - Coppa Italia Lanci,200 m,"23""79",,Roma
-FISPES,Bagaini,Riccardo,2025-03-15,2025-03-16,Campionati Italiani Indoor/Invernali Lanci,1500 m,"4'38""33",,Ancona
-FISPES,Bagaini,Riccardo,2025-03-15,2025-03-16,Campionati Italiani Indoor/Invernali Lanci,1500 m,"4'44""12",,Ancona
 FISPES,Cicchetti,Marco,2025-09-02,,Certame Disfida,100 m,"11""68",,Barletta
 FISPES,Cicchetti,Marco,2025-09-13,,CdS prove multiple Cadetti/e - Campionato regionale individuale,100 m,"11""38",,Colleferro
 FISPES,Bagaini,Riccardo,2025-09-14,,Donnas Mennea Day,200 m,"22""67",,Donnas
